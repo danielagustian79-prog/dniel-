@@ -1,0 +1,419 @@
+<html lang="en">
+ <head>
+  <meta charset="utf-8"/>
+  <meta content="width=device-width, initial-scale=1" name="viewport"/>
+  <title>
+   Niel Shop - Layangan &amp; Gelasan
+  </title>
+  <script src="https://cdn.tailwindcss.com">
+  </script>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&amp;display=swap" rel="stylesheet"/>
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.3/css/all.min.css" rel="stylesheet"/>
+  <style>
+   body {
+      font-family: 'Poppins', sans-serif;
+      background: linear-gradient(135deg, #0f2027, #203a43, #2c5364);
+      background-size: 600% 600%;
+      animation: galaxyBG 20s ease infinite;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+    /* Gradient animation for header background - galaxy style */
+    @keyframes galaxyBG {
+      0% {
+        background-position: 0% 50%;
+      }
+      50% {
+        background-position: 100% 50%;
+      }
+      100% {
+        background-position: 0% 50%;
+      }
+    }
+    .animated-gradient {
+      background: linear-gradient(270deg, #1a2a6c, #b21f1f, #fdbb2d, #6a11cb, #2575fc);
+      background-size: 1000% 1000%;
+      animation: galaxyGradient 25s ease infinite;
+      color: white;
+    }
+    @keyframes galaxyGradient {
+      0% {
+        background-position: 0% 50%;
+      }
+      50% {
+        background-position: 100% 50%;
+      }
+      100% {
+        background-position: 0% 50%;
+      }
+    }
+    /* Floating animation for images */
+    @keyframes floatUpDown {
+      0%, 100% {
+        transform: translateY(0);
+      }
+      50% {
+        transform: translateY(-15px);
+      }
+    }
+    .float-animation {
+      animation: floatUpDown 6s ease-in-out infinite;
+    }
+    /* Override navbar background to semi-transparent dark */
+    nav {
+      background-color: rgba(15, 32, 39, 0.85);
+      backdrop-filter: saturate(180%) blur(10px);
+    }
+    nav a, nav ul li a {
+      color: #a3bffa;
+    }
+    nav a:hover, nav ul li a:hover {
+      color: #fdbb2d;
+    }
+    /* Footer background galaxy dark */
+    footer {
+      background: linear-gradient(135deg, #1a2a6c, #6a11cb, #2575fc);
+    }
+    /* Cards background and text */
+    section > div > div {
+      background: rgba(20, 20, 40, 0.85);
+      color: #cbd5e1;
+      box-shadow: 0 4px 15px rgba(106, 17, 203, 0.5);
+    }
+    section > div > div:hover {
+      box-shadow: 0 8px 30px rgba(253, 187, 45, 0.8);
+      color: white;
+    }
+    /* Section headings */
+    h2 {
+      color: #fdbb2d;
+      text-shadow: 0 0 8px #fdbb2d;
+    }
+    /* Contact & Payment background */
+    #contact > div {
+      background: rgba(30, 20, 50, 0.9);
+      box-shadow: 0 4px 20px rgba(253, 187, 45, 0.6);
+      color: #e0e7ff;
+    }
+    #contact a {
+      background-color: #fdbb2d;
+      color: #1a202c;
+    }
+    #contact a:hover {
+      background-color: #d19e1a;
+      color: #fff;
+    }
+    /* Scrollbar for gallery */
+    #galeri div {
+      scrollbar-width: thin;
+      scrollbar-color: #fdbb2d transparent;
+    }
+    #galeri div::-webkit-scrollbar {
+      height: 8px;
+    }
+    #galeri div::-webkit-scrollbar-track {
+      background: transparent;
+    }
+    #galeri div::-webkit-scrollbar-thumb {
+      background-color: #fdbb2d;
+      border-radius: 10px;
+    }
+  </style>
+ </head>
+ <body>
+  <!-- Navbar -->
+  <nav class="w-full shadow-md fixed top-0 z-50">
+   <div class="max-w-7xl mx-auto px-6 py-4 flex justify-between items-center">
+    <a class="text-2xl font-bold tracking-wide" href="#">
+     Niel Shop
+    </a>
+    <ul class="hidden md:flex space-x-8 font-semibold">
+     <li>
+      <a class="hover:text-yellow-400 transition" href="#layangan">
+       Macam-Macam Layangan
+      </a>
+     </li>
+     <li>
+      <a class="hover:text-yellow-400 transition" href="#gelasan">
+       Macam-Macam Gelasan
+      </a>
+     </li>
+     <li>
+      <a class="hover:text-yellow-400 transition" href="#galeri">
+       Galeri Sejarah
+      </a>
+     </li>
+     <li>
+      <a class="hover:text-yellow-400 transition" href="#maps">
+       Lokasi
+      </a>
+     </li>
+     <li>
+      <a class="hover:text-yellow-400 transition" href="#contact">
+       Kontak
+      </a>
+     </li>
+    </ul>
+    <button class="md:hidden focus:outline-none" id="menu-btn" aria-label="Toggle menu">
+     <i class="fas fa-bars fa-lg" style="color:#a3bffa;"></i>
+    </button>
+   </div>
+   <div class="hidden md:hidden bg-transparent" id="mobile-menu">
+    <ul class="flex flex-col space-y-4 p-6 font-semibold">
+     <li>
+      <a class="block hover:text-yellow-400 transition" href="#layangan">
+       Macam-Macam Layangan
+      </a>
+     </li>
+     <li>
+      <a class="block hover:text-yellow-400 transition" href="#gelasan">
+       Macam-Macam Gelasan
+      </a>
+     </li>
+     <li>
+      <a class="block hover:text-yellow-400 transition" href="#galeri">
+       Galeri Sejarah
+      </a>
+     </li>
+     <li>
+      <a class="block hover:text-yellow-400 transition" href="#maps">
+       Lokasi
+      </a>
+     </li>
+     <li>
+      <a class="block hover:text-yellow-400 transition" href="#contact">
+       Kontak
+      </a>
+     </li>
+    </ul>
+   </div>
+  </nav>
+  <!-- Hero Section -->
+  <header class="animated-gradient pt-24 pb-20 px-6 flex flex-col items-center justify-center text-center">
+   <h1 class="text-4xl md:text-6xl font-extrabold drop-shadow-lg mb-4">
+    Selamat Datang di Niel Shop
+   </h1>
+   <p class="max-w-3xl text-lg md:text-xl font-medium drop-shadow-md mb-8">
+    Menyediakan berbagai macam layangan dan gelasan berkualitas dengan sejarah yang kaya dan pelayanan terbaik.
+   </p>
+   <a class="inline-block bg-yellow-400 text-gray-900 font-semibold px-8 py-3 rounded-full shadow-lg hover:shadow-xl transition transform hover:-translate-y-1" href="#layangan">
+    Jelajahi Produk Kami
+   </a>
+  </header>
+  <main class="flex-grow max-w-7xl mx-auto px-6 py-12 space-y-20">
+   <!-- Macam-Macam Layangan -->
+   <section class="space-y-8" id="layangan">
+    <h2 class="text-3xl font-bold border-b-4 border-yellow-400 inline-block pb-2 mb-8">
+     Macam-Macam Layangan
+    </h2>
+    <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-8">
+     <div class="rounded-lg p-6 flex flex-col items-center hover:scale-105 transform transition">
+      <img alt="Layangan sukoi super" class="rounded-md float-animation mb-4" height="200" src="abc.jpg" width="300"/>
+      <h3 class="text-xl font-semibold mb-2">
+       Layangan Sukoi super
+      </h3>
+      <p class="text-center">
+       Layangan Sukhoi adalah jenis layangan tradisional Indonesia yang populer, sering digunakan dalam permainan adu layangan.
+      </p>
+     </div>
+     <div class="rounded-lg p-6 flex flex-col items-center hover:scale-105 transform transition">
+      <img alt="Layangan sukoi standar" class="rounded-md float-animation mb-4" height="200" src="jbl.jpeg" width="300"/>
+      <h3 class="text-xl font-semibold mb-2">
+       Layangan Sukoi standar
+      </h3>
+      <p class="text-center">
+       Layangan Sukhoi adalah jenis layangan tradisional Indonesia yang populer, sering digunakan dalam permainan adu layangan.
+      </p>
+     </div>
+     <div class="rounded-lg p-6 flex flex-col items-center hover:scale-105 transform transition">
+      <img alt="Layangan seot" class="rounded-md float-animation mb-4" height="200" src="p.jpeg" width="300"/>
+      <h3 class="text-xl font-semibold mb-2">
+       Layangan Seot
+      </h3>
+      <p class="text-center">
+       Layangan Seot umumnya digunakan untuk permainan adu layangan, di mana layang-layang jenis ini cukup populer di kalangan penggemar layang-layang..
+      </p>
+     </div>
+     <div class="rounded-lg p-6 flex flex-col items-center hover:scale-105 transform transition">
+      <img alt="Layangan hias" class="rounded-md float-animation mb-4" height="200" src="o.jpeg" width="300"/>
+      <h3 class="text-xl font-semibold mb-2">
+       Layangan Hias
+      </h3>
+      <p class="text-center">
+       Layangan hias adalah jenis layangan yang mengutamakan desain dan dekorasi yang menarik serta bentuk yang unik untuk tujuan estetika, bukan untuk adu layangan atau permainan tradisional sederhana.
+      </p>
+     </div>
+     <div class="rounded-lg p-6 flex flex-col items-center hover:scale-105 transform transition">
+      <img alt="Layangan plastik" class="rounded-md float-animation mb-4" height="200" src="u.jpeg" width="300"/>
+      <h3 class="text-xl font-semibold mb-2">
+       Layangan plastik
+      </h3>
+      <p class="text-center">
+       Layangan plastik adalah mainan tradisional terbang yang umumnya terbuat dari bahan plastik ringan seperti polietilen tereftalat (Mylar) atau nilon.
+      </p>
+     </div>
+     <div class="rounded-lg p-6 flex flex-col items-center hover:scale-105 transform transition">
+      <img alt="Layangan kunti" class="rounded-md float-animation mb-4" height="200" src="i.jpeg" width="300"/>
+      <h3 class="text-xl font-semibold mb-2">
+       Layangan Kunti
+      </h3>
+      <p class="text-center">
+      👻👻👻👻
+      </p>
+     </div>
+    </div>
+   </section>
+   <!-- Macam-Macam Gelasan -->
+   <section class="space-y-8" id="gelasan">
+    <h2 class="text-3xl font-bold border-b-4 border-yellow-400 inline-block pb-2 mb-8">
+     Macam-Macam Gelasan
+    </h2>
+    <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-8">
+     <div class="rounded-lg p-6 flex flex-col items-center hover:scale-105 transform transition">
+      <img alt="Gelasan udhix" class="rounded-md float-animation mb-4" height="200" src="udhix.jpg" width="300"/>
+      <h3 class="text-xl font-semibold mb-2">
+       Gelasan udhix
+      </h3>
+      <p class="text-center">
+       Gelasan Warok UDHIX Green Onfire 0,23 Matot Super Tajam Daily & Turnament bahan matot hijau  .
+      </p>
+     </div>
+     <div class="rounded-lg p-6 flex flex-col items-center hover:scale-105 transform transition">
+      <img alt="Gelasan matot glory" class="rounded-md float-animation mb-4" height="200" src="ff.jpg" width="300"/>
+      <h3 class="text-xl font-semibold mb-2">
+       Gelasan matot glory
+      </h3>
+      <p class="text-center">
+       bahan gelasan matot putih original terbaik size 0,22 panjang 1600 yard tekstur kasar gahar merang matot untuk jepret dan tarik.
+      </p>
+     </div>
+     <div class="rounded-lg p-6 flex flex-col items-center hover:scale-105 transform transition">
+      <img alt="Gelasan wibu kitsune" class="rounded-md float-animation mb-4" height="200" src="w.jpeg" width="300"/>
+      <h3 class="text-xl font-semibold mb-2">
+       Gelasan Wibu kitsune
+      </h3>
+      <p class="text-center">
+       Gelasan Matot Tournament WAROK WIBU Bahan Senar Matot Gold Premium Original import China Size 0,22 0,23& 0,24
+      </p>
+     </div>
+     <div class="rounded-lg p-6 flex flex-col items-center hover:scale-105 transform transition">
+      <img alt="Gelasan lord jarot" class="rounded-md float-animation mb-4" height="200" src="l.jpeg" width="300"/>
+      <h3 class="text-xl font-semibold mb-2">
+       Gelasan lord jarot
+      </h3>
+      <p class="text-center">
+       Gelasan matot, size 022, sekali jepret musuh langsung turu.
+      </p>
+     </div>
+     <div class="rounded-lg p-6 flex flex-col items-center hover:scale-105 transform transition">
+      <img alt="Gelasan geral 055" class="rounded-md float-animation mb-4" height="200" src="h.jpeg" width="300"/>
+      <h3 class="text-xl font-semibold mb-2">
+       Gelasan geral 055
+      </h3>
+      <p class="text-center">
+       Gelasan Geral store  0,55 panjang 1600 yard. sangat kuat padat alot. penajam super racikan.
+      </p>
+     </div>
+     <div class="rounded-lg p-6 flex flex-col items-center hover:scale-105 transform transition">
+      <img alt="Gelasan corona moster" class="rounded-md float-animation mb-4" height="200" src="g.jpeg" width="300"/>
+      <h3 class="text-xl font-semibold mb-2">
+       Gelasan corona moster
+      </h3>
+      <p class="text-center">
+       Gelasan corona moster series,size 023,bahan abu moster,tekstur halus,panjang 1800yard.
+      </p>
+     </div>
+    </div>
+   </section>
+   <!-- Galeri Sejarah Layangan dan Gelasan -->
+   <section class="space-y-8" id="galeri">
+    <h2 class="text-3xl font-bold border-b-4 border-yellow-400 inline-block pb-2 mb-8">
+     Galeri Layangan &amp; Gelasan
+    </h2>
+    <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-6">
+     <img alt="Foto hitam putih sejarah layangan tradisional Indonesia dengan anak-anak bermain di lapangan terbuka" class="rounded-lg shadow-lg hover:scale-105 transform transition cursor-pointer" height="300" src="fg.jpg" width="400"/>
+     <img alt="Foto vintage gelasan klasik dengan ukiran tradisional yang dipajang di museum budaya" class="rounded-lg shadow-lg hover:scale-105 transform transition cursor-pointer" height="300" src="kb.jpg" width="400"/>
+     <img alt="Festival layangan besar di pantai dengan banyak layangan warna-warni terbang di langit biru cerah" class="rounded-lg shadow-lg hover:scale-105 transform transition cursor-pointer" height="300" src="ger.jpg" width="400"/>
+     <img alt="Pengrajin sedang membuat gelasan kayu dengan alat tradisional di workshop kayu" class="rounded-lg shadow-lg hover:scale-105 transform transition cursor-pointer" height="300" src="abc.jpg" width="400"/>
+     <img alt="Layangan hias antik dengan lukisan tangan dan dekorasi warna-warni yang rumit" class="rounded-lg shadow-lg hover:scale-105 transform transition cursor-pointer" height="300" src="jbl.jpeg" width="400"/>
+     <img alt="Gelasan modern dengan desain minimalis dipamerkan di galeri seni kontemporer" class="rounded-lg shadow-lg hover:scale-105 transform transition cursor-pointer" height="300" src="g.jpeg" width="400"/>
+    </div>
+   </section>
+   <!-- Google Maps Section -->
+   <section class="space-y-8" id="maps">
+    <h2 class="text-3xl font-bold border-b-4 border-yellow-400 inline-block pb-2 mb-8">
+     Lokasi Niel Shop
+    </h2>
+    <div class="w-full h-96 rounded-lg overflow-hidden shadow-lg">
+     <iframe allowfullscreen="" height="100%" loading="lazy" referrerpolicy="no-referrer-when-downgrade" src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3965.1143076118105!2d107.5892971110599!3d-6.37924326237358!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x2e696b943b55f7fd%3A0x545a51d5528852b2!2sSMK%20Al-Intisab%20Patok%20Beusi!5e0!3m2!1sid!2sid!4v1756877744459!5m2!1sid!2sid" width="600" style="border:0;" title="Lokasi Niel Shop" width="100%">
+     </iframe>
+    </div>
+   </section>
+   <!-- Contact & Payment Section -->
+   <section class="space-y-8 max-w-3xl mx-auto" id="contact">
+    <h2 class="text-3xl font-bold border-b-4 border-yellow-400 inline-block pb-2 mb-8 text-center">
+     Kontak &amp; Pembayaran
+    </h2>
+    <div class="rounded-lg p-8 space-y-6">
+     <div class="flex items-center space-x-4">
+      <i class="fab fa-whatsapp fa-3x text-green-400">
+      </i>
+      <div>
+       <h3 class="text-xl font-semibold">
+        WhatsApp
+       </h3>
+       <p>
+        Hubungi kami langsung via WhatsApp untuk pemesanan dan pertanyaan.
+       </p>
+       <a class="inline-block mt-2 px-5 py-2 rounded-full font-semibold hover:brightness-110 transition" href="https://wa.me/6285700802978?text=Halo%20Niel%20Shop%2C%20saya%20ingin%20bertanya%20tentang%20produk%20layangan%20dan%20gelasan." rel="noopener noreferrer" target="_blank" style="background-color:#25D366; color:#fff;">
+        Chat WhatsApp
+       </a>
+      </div>
+     </div>
+     <div class="flex items-center space-x-4">
+      <i class="fas fa-wallet fa-3x text-blue-400">
+      </i>
+      <div>
+       <h3 class="text-xl font-semibold">
+        E-Wallet
+       </h3>
+       <p class="mb-4">
+        Kami menerima pembayaran melalui Dana dan GoPay.
+       </p>
+       <div class="flex space-x-6">
+        <div class="flex flex-col items-center">
+         <img alt="Logo Dana e-wallet berwarna biru dengan tulisan Dana" class="mb-2" height="80" src="https://storage.googleapis.com/a1aa/image/801a325d-4cfe-455c-4249-ec9ffd6ef30f.jpg" width="80"/>
+         <p class="font-semibold">
+          Dana: 085700802978
+         </p>
+        </div>
+        <div class="flex flex-col items-center">
+         <img alt="Logo GoPay e-wallet berwarna hijau dengan tulisan GoPay" class="mb-2" height="80" src="https://storage.googleapis.com/a1aa/image/37176f23-356a-4913-b149-79e700531b4d.jpg" width="80"/>
+         <p class="font-semibold">
+          GoPay: 085700802978
+         </p>
+        </div>
+       </div>
+      </div>
+     </div>
+    </div>
+   </section>
+  </main>
+  <!-- Footer -->
+  <footer class="py-6 text-center">
+   <p class="text-sm text-white select-none">
+    © 2024 Niel Shop. All rights reserved.
+   </p>
+  </footer>
+  <script>
+   // Mobile menu toggle
+    const menuBtn = document.getElementById('menu-btn');
+    const mobileMenu = document.getElementById('mobile-menu');
+
+    menuBtn.addEventListener('click', () => {
+      mobileMenu.classList.toggle('hidden');
+    });
+  </script>
+ </body>
+</html>
